@@ -36,7 +36,6 @@ def driver(request):
         options.add_argument("--window-size=1920,1080")
         driver = webdriver.Chrome(options=options)
 
-    driver.implicitly_wait(5)
     yield driver
 
     attach.add_screenshot(driver)
