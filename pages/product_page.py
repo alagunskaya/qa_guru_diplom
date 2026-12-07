@@ -5,17 +5,18 @@ import allure
 
 
 class ProductPage:
-    def __init__(self, driver):
+    def __init__(self, driver, timeout=10):
         self.driver = driver
+        self.wait = WebDriverWait(driver, timeout)
 
     ADD_TO_CART_BTN = (By.CSS_SELECTOR, "a.btn-success")
 
     @allure.step("Нажать кнопку 'Add to cart' на странице товара")
     def click_add_to_cart(self):
-        WebDriverWait(self.driver, 10).until(EC.element_to_be_clickable(self.ADD_TO_CART_BTN)).click()
+        self.wait.until(EC.element_to_be_clickable(self.ADD_TO_CART_BTN)).click()
 
         # Обрабатываем alert
-        WebDriverWait(self.driver, 10).until(EC.alert_is_present())
+        self.wait.until(EC.alert_is_present())
         alert = self.driver.switch_to.alert
         alert_text = alert.text
         alert.accept()
